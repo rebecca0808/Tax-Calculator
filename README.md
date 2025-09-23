@@ -1,2 +1,19 @@
 # Tax-Calculator
-A lightweight, client-side Australian income tax estimator. Type your income and parameters to get an itemized tax breakdown and annual net income. Built with HTML, Tailwind CSS, and JavaScript.
+## How to use:
+1. Clone the repository
+```
+git clone [COPY_GIT_URL]
+cd Tax-Calculator
+```
+2. Make sure you have Node.js (>=16) and npm or yarn installed.
+```
+npm install
+```
+3. Run the Development Server
+```
+npm run dev
+```
+This will start the app on:
+```
+http://localhost:5173
+```
