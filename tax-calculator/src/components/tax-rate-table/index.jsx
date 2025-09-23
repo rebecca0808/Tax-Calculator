@@ -7,11 +7,11 @@ const TAX_TABLE = [
 ];
 
 const tableStyles = [
-    {dotColor: "bg-green-500", bgColor: "bg-gradient-to-r from-green-500 to-green-600"},
-    {dotColor: "bg-blue-500", bgColor: "bg-gradient-to-r from-blue-500 to-blue-600"},
-    {dotColor: "bg-orange-500", bgColor: "bg-gradient-to-r from-orange-500 to-orange-600"},
-    {dotColor: "bg-pink-500", bgColor: "bg-gradient-to-r from-pink-500 to-pink-600"},
-    {dotColor: "bg-purple-500", bgColor: "bg-gradient-to-r from-purple-500 to-purple-600"}
+    {dotColor: "bg-green-500", bgColor: "bg-gradient-to-r from-green-500 to-green-600", hoverColor:"hover:border-b-green-500 "},
+    {dotColor: "bg-blue-500", bgColor: "bg-gradient-to-r from-blue-500 to-blue-600", hoverColor:"hover:border-b-blue-500"},
+    {dotColor: "bg-orange-500", bgColor: "bg-gradient-to-r from-orange-500 to-orange-600", hoverColor:"hover:border-b-orange-500"},
+    {dotColor: "bg-pink-500", bgColor: "bg-gradient-to-r from-pink-500 to-pink-600", hoverColor:"hover:border-b-pink-500"},
+    {dotColor: "bg-purple-500", bgColor: "bg-gradient-to-r from-purple-500 to-purple-600", hoverColor:"hover:border-b-purple-500"}
 ];
 
 const formatRange = (start, end) => {
@@ -56,7 +56,7 @@ export default props => {
                     const desc = calculateMaxTax(bracket,index);
                     const ratePercentage = `${bracket.rate * 100}%`
                     return (
-                        <div key = {index} className="flex justify-between bg-gray-50 p-6 mx-2 rounded-2xl shadow-sm mb-4">
+                        <div key = {index} className= {`${styles.hoverColor} flex justify-between bg-gray-50 p-6 mx-2 rounded-2xl shadow-sm mb-4 border border-b-8 border-b-transparent border-slate-200/50 hover:border-slate-300/50 hover:shadow-lg transition-all duration-300 group`}>
                             <div className = "flex items-start gap-2.5">
                                 <div className={`w-2.5 h-2.5 rounded-full mt-1 ${styles.dotColor}`}></div>
                                 <div className="flex flex-col gap-1">
@@ -64,13 +64,15 @@ export default props => {
                                     <div className="text-sm text-gray-500 mt-0.5 m-0">{desc}</div>
                                 </div>
                             </div>
-                            <div className={`${styles.bgColor} text-white font-semibold text-sm rounded-2xl min-w-[50px] text-center py-5 px-4`}>{bracket.rate * 100}%</div>
+                            <div className={`${styles.bgColor} text-white font-semibold text-sm rounded-2xl min-w-[50px] text-center py-5 px-4 group-hover:scale-110 transition-transform duration-300`}>
+                                {bracket.rate * 100}%
+                            </div>
                         </div>
                     )
                 }
             )} 
                 <div className="bg-gray-50 p-4 mx-2.5 rounded-[20px] shadow-sm flex flex-col gap-px">
-                            <strong >How Marginal Tax Works:</strong>
+                            <strong className="mb-3" >How Marginal Tax Works:</strong>
                             <p>You only pay the higher tax rate on income above each threshold.
                             For example, if you earn $50,000, you pay 0% on the first $18,200,
                             then 19% on the next $31,800.

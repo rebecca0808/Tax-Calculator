@@ -1,6 +1,6 @@
 export default props => {
     return (
-        <footer className="bg-white/80 backdrop-blur-sm rounded-3xl max-w-6xl shadow-xl mx-auto mt-8 p-8" >
+        <footer className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl mx-auto mt-8 p-8 border border-white/20" >
             <div className="flex justify-start items-center gap-3 mb-6">
                 <span>ℹ️</span>
                 <h2 className = "text-2xl font-bold text-slate-900">Important Information</h2>
