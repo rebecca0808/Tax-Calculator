@@ -17,3 +17,4 @@ This will start the app on:
 ```
 http://localhost:5173
 ```
+![App Screenshot](tax-calculator/public/tax%20calculator.png)
